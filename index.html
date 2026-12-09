@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SG-SST Nepal 2 | 2025-2026</title>
+    <title>SG-SST Nepal 2</title>
     
     <!-- Firebase Scripts (v9 compat) -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="sst-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="anio-sst.js" data-inicio="2026-01"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
     
     <style>
@@ -1199,7 +1200,7 @@
             <button class="nav-btn" onclick="showSection('historico')">📚 Documentos 2025</button>
             <button class="nav-btn" onclick="showSection('marco')">📋 Marco SG-SST</button>
             <button class="nav-btn private" onclick="showPrivateSection('ejecucion')" id="btnEjecucion" style="display:none;">
-                🔒 Ejecución Constante 2026
+                🔒 Ejecución Constante <span class="sst-anio">2026</span>
             </button>
             <button class="nav-btn private" onclick="showPrivateSection('herramientas')" id="btnHerramientas" style="display:none;">
                 🔧 Herramientas Admin
@@ -1245,13 +1246,13 @@
 
             <!-- Year Selector -->
             <div class="year-tabs">
-                <button class="year-tab active" onclick="filterDashboard(2026)">2026</button>
+                <button class="year-tab active" onclick="filterDashboard(2026)"><span class="sst-anio">2026</span></button>
                 <button class="year-tab" onclick="filterDashboard(2025)">2025</button>
             </div>
 
             <!-- ── Separador: Resultados (cambia según año seleccionado) ── -->
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-                <span id="statsGridTitulo" style="background:#1C3461;color:white;padding:5px 16px;border-radius:20px;font-size:0.8rem;font-weight:700;letter-spacing:0.5px;white-space:nowrap;">📈 AVANCE 2026 — AÑO EN CURSO</span>
+                <span id="statsGridTitulo" style="background:#1C3461;color:white;padding:5px 16px;border-radius:20px;font-size:0.8rem;font-weight:700;letter-spacing:0.5px;white-space:nowrap;">📈 AVANCE <span class="sst-anio">2026</span> — AÑO EN CURSO</span>
                 <div style="flex:1;height:2px;background:#e2e8f0;border-radius:2px;"></div>
                 <span id="statsGridSubtitulo" style="font-size:0.78rem;color:#94a3b8;font-style:italic;white-space:nowrap;">Acumulado a la fecha</span>
             </div>
@@ -1290,7 +1291,7 @@
                     <div class="stat-icon">🔍</div>
                     <div class="stat-value" id="statInspecciones">0/12</div>
                     <div class="stat-label">Inspecciones Realizadas</div>
-                    <div class="stat-change positive" id="captionInspecciones">Meses con inspección 2026</div>
+                    <div class="stat-change positive" id="captionInspecciones">Meses con inspección <span class="sst-anio">2026</span></div>
                 </div>
 
                 <div class="stat-card">
@@ -1317,14 +1318,14 @@
 
             <!-- Progreso General PAT (solo barras — vista pública) -->
             <div class="record-form" style="margin-top:32px;">
-                <h3 style="margin-bottom:5px;">📈 Progreso Plan Anual de Trabajo 2026</h3>
+                <h3 style="margin-bottom:5px;">📈 Progreso Plan Anual de Trabajo <span class="sst-anio">2026</span></h3>
                 <p style="color:var(--text-gray);font-size:0.88rem;margin-bottom:18px;">
                     Avance de la implementación del Sistema de Gestión de Seguridad y Salud en el Trabajo — se actualiza con cada actividad registrada
                 </p>
 
                 <div class="progress-container">
                     <div class="progress-label">
-                        <span><strong>Total PAT 2026</strong> — Supervisiones, Inspecciones e Inducciones</span>
+                        <span><strong>Total PAT <span class="sst-anio">2026</span></strong> — Supervisiones, Inspecciones e Inducciones</span>
                         <span id="labelPAT"><strong>0/48</strong> (0%)</span>
                     </div>
                     <div class="progress-bar" style="height:14px;">
@@ -1356,7 +1357,7 @@
                 </div>
 
                 <p style="margin-top:15px;font-size:0.82rem;color:var(--text-gray);font-style:italic;">
-                    📌 El detalle mensual de actividades está disponible en la sección <strong>Ejecución Constante 2026</strong> (acceso administrador).
+                    📌 El detalle mensual de actividades está disponible en la sección <strong>Ejecución Constante <span class="sst-anio">2026</span></strong> (acceso administrador).
                 </p>
             </div>
 
@@ -1380,7 +1381,7 @@
 
             <!-- Informes y Cuentas por Cobrar — Vista pública -->
             <div class="record-form" style="margin-top:24px;">
-                <h3 style="margin-bottom:6px;">📁 Informes y Cuentas por Cobrar 2026</h3>
+                <h3 style="margin-bottom:6px;">📁 Informes y Cuentas por Cobrar <span class="sst-anio">2026</span></h3>
                 <p style="color:var(--text-gray);font-size:0.87rem;margin-bottom:16px;">
                     Documentos mensuales del Sistema de Gestión SST — Edificio Nepal 2
                 </p>
@@ -1700,7 +1701,7 @@
         <section id="ejecucion" class="section">
             <div class="section-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
                 <div>
-                    <h2 class="section-title">🔒 Ejecución Constante 2026</h2>
+                    <h2 class="section-title">🔒 Ejecución Constante <span class="sst-anio">2026</span></h2>
                     <p class="section-subtitle">Registros operacionales en tiempo real - Solo Administrador</p>
                 </div>
                 <!-- Campana de notificaciones -->
@@ -1828,7 +1829,7 @@
                     </div>
                     <div class="tool-status">
                         <span class="frequency">📅 Trimestral</span>
-                        <span class="status-badge pending">Q1 2026</span>
+                        <span class="status-badge pending sst-trimestre">Q1 2026</span>
                     </div>
                 </div>
 
@@ -1863,7 +1864,7 @@
 
             <!-- ═══ ARCHIVO DE DOCUMENTOS MENSUALES ═══ -->
             <div class="record-form" style="margin-top:25px;">
-                <h3 style="margin-bottom:5px;">📁 Mis Informes y Cuentas por Cobrar 2026</h3>
+                <h3 style="margin-bottom:5px;">📁 Mis Informes y Cuentas por Cobrar <span class="sst-anio">2026</span></h3>
                 <p style="font-size:0.85rem;color:var(--text-gray);margin-bottom:15px;">
                     Vincula tus documentos ya guardados desde Google Drive — haz clic en <strong>🔗 Agregar</strong> para pegar el enlace de Drive del mes.
                 </p>
@@ -1902,7 +1903,7 @@
 
             <!-- ═══ ARCHIVO MENSUAL: INFORMES Y CUENTAS ═══ -->
             <div class="admin-status-card" style="margin-bottom:25px;grid-column:1/-1;">
-                <h3>📁 Archivo Mensual — Informes SST y Cuentas por Cobrar 2026</h3>
+                <h3>📁 Archivo Mensual — Informes SST y Cuentas por Cobrar <span class="sst-anio">2026</span></h3>
                 <p style="font-size:0.85rem;color:var(--text-gray);margin-bottom:15px;">
                     Aquí puedes ver, cargar y acceder a todos tus documentos guardados. Haz clic en <strong>🔗 Agregar enlace</strong> para vincular los que ya tienes guardados en Google Drive, o en <strong>📄 Ver</strong> para abrirlos.
                 </p>
@@ -1946,7 +1947,7 @@
                     </div>
                     <div class="tool-status">
                         <span class="frequency">📅 Mensual</span>
-                        <span class="status-badge pending">Generar Enero 2026</span>
+                        <span class="status-badge pending">Generar <span class="sst-mes-actual">Enero 2026</span></span>
                     </div>
                 </div>
 
@@ -2593,8 +2594,8 @@
                 if (document.getElementById('statsGridTitulo')) document.getElementById('statsGridTitulo').textContent = '📊 RESULTADOS 2025 — AÑO CERRADO';
                 if (document.getElementById('statsGridSubtitulo')) document.getElementById('statsGridSubtitulo').textContent = 'Datos definitivos';
             } else {
-                if (document.getElementById('captionInspecciones')) document.getElementById('captionInspecciones').textContent = 'Meses con inspección 2026';
-                if (document.getElementById('statsGridTitulo')) document.getElementById('statsGridTitulo').textContent = '📈 AVANCE 2026 — AÑO EN CURSO';
+                if (document.getElementById('captionInspecciones')) document.getElementById('captionInspecciones').textContent = 'Meses con inspección ' + new Date().getFullYear();
+                if (document.getElementById('statsGridTitulo')) document.getElementById('statsGridTitulo').textContent = '📈 AVANCE ' + new Date().getFullYear() + ' — AÑO EN CURSO';
                 if (document.getElementById('statsGridSubtitulo')) document.getElementById('statsGridSubtitulo').textContent = 'Acumulado a la fecha';
                 actualizarDashboard2026();
             }
@@ -3126,7 +3127,7 @@
 
                 const ahora = new Date();
                 const mesActual = ahora.getMonth();
-                const año = 2026;
+                const año = new Date().getFullYear();
                 const grid = document.getElementById('monthlyGrid');
                 if (!grid) return;
 
@@ -3187,7 +3188,7 @@
 
                 const ahora = new Date();
                 const mesActual = ahora.getMonth();
-                const año = 2026;
+                const año = new Date().getFullYear();
                 const tbody = document.getElementById('execMonthlyBody');
                 if (!tbody) return;
 
@@ -3295,7 +3296,7 @@
         // Actualiza AMBAS tablas (Ejecución Constante + Herramientas Admin)
         function actualizarArchivoDocumentos() {
             const db = firebase.database();
-            const año = 2026;
+            const año = new Date().getFullYear();
             const mesActual = new Date().getMonth();
 
             Promise.all([
@@ -3326,17 +3327,23 @@
                 let htmlAdmin = '';
                 let htmlDash = '';
 
-                for (let m = 0; m < 12; m++) {
-                    const clave = `${año}-${String(m+1).padStart(2,'0')}`;
-                    const esFuturo   = m > mesActual;
-                    const esMesActual= m === mesActual;
-                    const esPasado   = m < mesActual;
+                // Meses del año actual; en enero va primero diciembre del año anterior, para cerrar sus documentos
+                const filas = [];
+                if (mesActual === 0) filas.push([11, año - 1]);
+                for (let m = 0; m < 12; m++) filas.push([m, año]);
+
+                for (const [m, añoFila] of filas) {
+                    const delAñoAnterior = añoFila !== año;
+                    const clave = `${añoFila}-${String(m+1).padStart(2,'0')}`;
+                    const esFuturo   = !delAñoAnterior && m > mesActual;
+                    const esMesActual= !delAñoAnterior && m === mesActual;
+                    const esPasado   = delAñoAnterior || m < mesActual;
 
                     const infCell = buildArchivoCells('informe', clave, informesLinks2, esFuturo, esMesActual, esPasado, informesGenerados, rutasLocales);
                     const cueCell = buildArchivoCells('cuenta',  clave, cuentas,        esFuturo, esMesActual, esPasado, {}, rutasLocales);
 
                     // Estado para tabla Admin (columna extra)
-                    const infTiene = (informesLinks2[clave] && (informesLinks2[clave].link || informesLinks2[clave].generado)) || !!Object.values(informesGenerados).find(v => v.mesNumero === (m+1) && v.anio === año);
+                    const infTiene = (informesLinks2[clave] && (informesLinks2[clave].link || informesLinks2[clave].generado)) || !!Object.values(informesGenerados).find(v => v.mesNumero === (m+1) && v.anio === añoFila);
                     const cueTiene = cuentas[clave]  && (cuentas[clave].link  || cuentas[clave].generado);
                     let estadoAdmin = '';
                     if (esFuturo) {
@@ -3352,7 +3359,7 @@
                     }
 
                     const rowClass = esMesActual ? 'current-month' : '';
-                    const mesLabel = (esMesActual ? '👉 ' : '') + MESES_NOMBRES[m];
+                    const mesLabel = (esMesActual ? '👉 ' : '') + MESES_NOMBRES[m] + (delAñoAnterior ? ' ' + añoFila : '');
 
                     htmlEjec += `
                     <tr class="${rowClass}">
@@ -3372,7 +3379,7 @@
                     // ─── Fila pública (Dashboard): solo Ver + WhatsApp ───
                     const infLink = (informesLinks2[clave] && informesLinks2[clave].link) || '';
                     const cueLink = (cuentas[clave] && cuentas[clave].link) || '';
-                    const mesNombre = MESES_NOMBRES[m] + ' 2026';
+                    const mesNombre = MESES_NOMBRES[m] + ' ' + añoFila;
 
                     const infDash = esFuturo ? '<span style="color:#cbd5e1;">—</span>' :
                         infLink ? `<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
@@ -3429,7 +3436,7 @@
             modal.innerHTML = `
                 <div style="background:white;border-radius:16px;padding:30px;width:460px;max-width:95vw;box-shadow:0 24px 60px rgba(0,0,0,0.25);">
                     <h3 style="margin:0 0 4px;color:#1e3a5f;font-size:1.1rem;">${icono} ${etiqueta}</h3>
-                    <p style="margin:0 0 22px;color:#64748b;font-size:0.88rem;">Mes: <strong>${mesNombre} 2026</strong></p>
+                    <p style="margin:0 0 22px;color:#64748b;font-size:0.88rem;">Mes: <strong>${mesNombre} ${clave.split('-')[0]}</strong></p>
 
                     <p style="margin:0 0 10px;font-size:0.85rem;color:#374151;line-height:1.5;">
                         <strong>Cómo obtener el enlace de Google Drive:</strong><br>
@@ -3471,7 +3478,7 @@
             const carpeta = tipo === 'informe' ? 'informes' : 'cuentas';
             // Nombre limpio: informe-2026-01-nombre.pdf
             const nombreLimpio = `${carpeta}-${clave}-${archivo.name.replace(/\s+/g, '_')}`;
-            const rutaRepo     = `archivos/2026/${carpeta}/${nombreLimpio}`;
+            const rutaRepo     = `archivos/${clave.split('-')[0]}/${carpeta}/${nombreLimpio}`;
             const urlPublica   = `https://${GH_OWNER}.github.io/${GH_REPO}/${rutaRepo}`;
 
             document.getElementById('progresoSubida').style.display = 'block';
@@ -3580,7 +3587,7 @@
             const db = firebase.database();
             const ahora = new Date();
             const mesActual = ahora.getMonth();
-            const año = 2026;
+            const año = new Date().getFullYear();
 
             Promise.all([
                 db.ref('edificios/nepal-2/informes').once('value'),
@@ -3680,7 +3687,7 @@
             const db = firebase.database();
             const ahora = new Date();
             const mesActual = ahora.getMonth(); // 0-based
-            const año = 2026;
+            const año = new Date().getFullYear();
 
             cargarDatosUnificados().then(datos => {
                 return Promise.all([
@@ -3814,7 +3821,7 @@
             const db = firebase.database();
             const ahora = new Date();
             const mesActual = ahora.getMonth();
-            const clave = `2026-${String(mesActual + 1).padStart(2, '0')}`;
+            const clave = `${ahora.getFullYear()}-${String(mesActual + 1).padStart(2, '0')}`;
 
             Promise.all([
                 db.ref('edificios/nepal-2/informes').once('value'),
@@ -3851,7 +3858,7 @@
                     light.className = 'semaforo-light rojo';
                     light.textContent = '🚨';
                     message.textContent = 'Sin actividades registradas';
-                    details.innerHTML = `No hay documentos generados para <strong>${MESES_NOMBRES[mesActual]} 2026</strong>.<br>❌ Informe mensual SST<br>❌ Cuenta por cobrar`;
+                    details.innerHTML = `No hay documentos generados para <strong>${MESES_NOMBRES[mesActual]} ${ahora.getFullYear()}</strong>.<br>❌ Informe mensual SST<br>❌ Cuenta por cobrar`;
                 }
             }).catch(err => {
                 console.error('Error semáforo:', err);
@@ -3863,9 +3870,9 @@
             const db = firebase.database();
             const ahora = new Date();
             const mesActual = ahora.getMonth();
-            const clave = `2026-${String(mesActual + 1).padStart(2, '0')}`;
+            const clave = `${ahora.getFullYear()}-${String(mesActual + 1).padStart(2, '0')}`;
             
-            const ultimoDia = new Date(2026, mesActual + 1, 0).getDate();
+            const ultimoDia = new Date(ahora.getFullYear(), mesActual + 1, 0).getDate();
             const diaActual = ahora.getDate();
             const diasRestantes = ultimoDia - diaActual;
 
@@ -3895,7 +3902,7 @@
                             <span>¡Mes completado!</span>
                         </div>
                         <div class="alert-content">
-                            Todas las actividades de <strong>${MESES_NOMBRES[mesActual]} 2026</strong> están al día.
+                            Todas las actividades de <strong>${MESES_NOMBRES[mesActual]} ${ahora.getFullYear()}</strong> están al día.
                             <br>✅ Informe mensual generado
                             <br>✅ Cuenta por cobrar generada
                         </div>
@@ -3922,7 +3929,7 @@
                     alerta.innerHTML = `
                         <div class="alert-title">
                             <span>⏳</span>
-                            <span>Actividades pendientes — ${MESES_NOMBRES[mesActual]} 2026</span>
+                            <span>Actividades pendientes — ${MESES_NOMBRES[mesActual]} ${ahora.getFullYear()}</span>
                         </div>
                         <div class="alert-content">
                             Actividades que faltan completar este mes:
@@ -5260,7 +5267,7 @@
             const db = firebase.database();
             const ahora = new Date();
             const mesActual = ahora.getMonth();
-            const clave = `2026-${String(mesActual + 1).padStart(2, '0')}`;
+            const clave = `${ahora.getFullYear()}-${String(mesActual + 1).padStart(2, '0')}`;
 
             const MESES_NOMBRES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
@@ -5275,7 +5282,7 @@
                 const tieneCuenta = cuentas[clave] && (cuentas[clave].link || cuentas[clave].generado);
 
                 let texto = `📋 *SST Edificio Nepal 2*\n`;
-                texto += `📅 Resumen: ${MESES_NOMBRES[mesActual]} 2026\n\n`;
+                texto += `📅 Resumen: ${MESES_NOMBRES[mesActual]} ${ahora.getFullYear()}\n\n`;
                 texto += `*Estado de Cumplimiento:*\n`;
                 texto += tieneInforme ? `✅ Informe mensual SST realizado\n` : `❌ Informe mensual SST pendiente\n`;
                 texto += tieneCuenta ? `✅ Cuenta por cobrar generada\n` : `❌ Cuenta por cobrar pendiente\n`;

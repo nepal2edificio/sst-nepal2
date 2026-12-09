@@ -219,6 +219,15 @@
           <option value="2025">2025</option>
           <option value="2026" selected>2026</option>
         </select>
+        <script>
+          /* Años: el actual (marcado) y los dos anteriores; cambia solo cada 1 de enero */
+          (function () {
+            var a = new Date().getFullYear();
+            document.getElementById('selAnio').innerHTML = [a, a - 1, a - 2].map(function (y) {
+              return '<option value="' + y + '"' + (y === a ? ' selected' : '') + '>' + y + '</option>';
+            }).join('');
+          })();
+        </script>
       </div>
       <div class="form-group">
         <label>Fecha de elaboración</label>
