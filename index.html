@@ -4461,6 +4461,10 @@
         function actualizarBannerContratistasN2() {
             var banner = document.getElementById('bannerContratistas');
             if (!banner) return;
+            /* Aviso de documentos SST de contratistas desactivado (dic 2026, a pedido de Carla).
+               Para volver a mostrarlo, borrar las dos líneas siguientes. */
+            banner.style.display = 'none';
+            return;
             var hoy = new Date();
             var dia = hoy.getDate();
             var mes = hoy.getMonth();
@@ -5027,9 +5031,11 @@
                 ESPECIFICACIONES_TECNICAS_N2.forEach(function(e) {
                     var d = data[e.key] || {};
                     var aplica = d.aplica !== false;
+                    var alDia = especAlDia(e.key, d);
+                    var vencida = aplica && d.completado && d.fecha && !alDia;
                     if (aplica) {
                         total++;
-                        if (d.completado) completados++;
+                        if (alDia) completados++;
                     }
                     var aplicaCell = '<select id="etn2-aplica-' + e.key + '" onchange="cambiarAplicaEspecTecnicaN2(\'' + e.key + '\',this.value)" style="padding:3px 6px;border:1px solid #e2e8f0;border-radius:6px;font-size:0.8rem;">'
                         + '<option value="si"' + (aplica ? ' selected' : '') + '>Sí</option>'
@@ -5040,8 +5046,9 @@
                         + '<td style="padding:6px 10px;">' + e.norma + '</td>'
                         + '<td style="padding:6px 10px;white-space:nowrap;">' + e.periodicidad + '</td>'
                         + '<td style="padding:6px 10px;text-align:center;">' + aplicaCell + '</td>'
-                        + '<td style="padding:6px 10px;text-align:center;"><input type="checkbox" id="etn2-cb-' + e.key + '"' + (d.completado ? ' checked' : '') + (aplica ? '' : ' disabled') + ' onchange="toggleEspecTecnicaN2(\'' + e.key + '\',this.checked)"></td>'
-                        + '<td style="padding:6px 10px;"><input type="date" id="etn2-fecha-' + e.key + '" value="' + (d.fecha || '') + '"' + (aplica ? '' : ' disabled') + ' onchange="guardarFechaEspecTecnicaN2(\'' + e.key + '\',this.value)"></td>'
+                        + '<td style="padding:6px 10px;text-align:center;"><input type="checkbox" id="etn2-cb-' + e.key + '"' + (alDia ? ' checked' : '') + (aplica ? '' : ' disabled') + ' onchange="toggleEspecTecnicaN2(\'' + e.key + '\',this.checked)"></td>'
+                        + '<td style="padding:6px 10px;"><input type="date" id="etn2-fecha-' + e.key + '" value="' + (d.fecha || '') + '"' + (aplica ? '' : ' disabled') + ' onchange="guardarFechaEspecTecnicaN2(\'' + e.key + '\',this.value)">'
+                        + (vencida ? '<div style="color:#dc2626;font-size:0.75rem;font-weight:600;margin-top:3px;">⚠️ Vencido el ' + especVence(e.key, d.fecha) + '</div>' : '') + '</td>'
                         + '</tr>';
                 });
                 tbody.innerHTML = html;
@@ -5049,17 +5056,46 @@
             });
         }
 
+        // Periodicidad en meses (la misma que usa el tablero de Compliance Pro para avisar vencimientos)
+        var MESES_ESPEC = { tanques_lavado: 6, ascensor_contrato: 1, ascensor_onac: 12, gas_revision: 60, extintores_mant: 12,
+            extintores_hidro: 60, red_contraincendio: 12, pararrayos: 12, planta_electrica: 1, subestacion: 12,
+            puertas_electricas: 12, puertas_automaticas: 12, camilla_inmovilizador: 12, botiquin: 1,
+            cinta_antideslizante: 6, luces_funcional: 1, luces_autonomia: 12, senalizacion: 12 };
+        function especHoy() {
+            var d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        // Fecha en que vence: si la fecha guardada es futura, ya es el vencimiento; si no, fecha + periodicidad
+        function especVence(key, fecha) {
+            if (!fecha) return null;
+            if (fecha > especHoy() || !MESES_ESPEC[key]) return fecha;
+            var p = fecha.split('-').map(Number);
+            var dt = new Date(p[0], p[1] - 1, p[2]);
+            dt.setMonth(dt.getMonth() + MESES_ESPEC[key]);
+            return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+        }
+        // "Al día" = marcado y sin vencer. Al pasar el vencimiento la casilla se desmarca sola.
+        function especAlDia(key, d) {
+            if (!d || !d.completado) return false;
+            if (!d.fecha) return true;
+            return especVence(key, d.fecha) >= especHoy();
+        }
+
         window.toggleEspecTecnicaN2 = function(key, checked) {
             var fechaInput = document.getElementById('etn2-fecha-' + key);
             var fecha = (fechaInput && fechaInput.value) || null;
+            // Al marcar: si no hay fecha o la que hay ya está vencida, se pone la de hoy
+            if (checked && (!fecha || especVence(key, fecha) < especHoy())) fecha = especHoy();
             database.ref('edificios/' + EDIFICIO_ID + '/especificaciones_tecnicas/' + key).update({ completado: checked, fecha: fecha }).then(function() {
-                mostrarToast(checked ? '✅ Marcado al día' : 'Desmarcado');
+                mostrarToast(checked ? '✅ Marcado al día (' + fecha + ')' : 'Desmarcado');
                 cargarEspecTecnicasN2();
             });
         };
 
         window.guardarFechaEspecTecnicaN2 = function(key, fecha) {
-            database.ref('edificios/' + EDIFICIO_ID + '/especificaciones_tecnicas/' + key).update({ fecha: fecha });
+            database.ref('edificios/' + EDIFICIO_ID + '/especificaciones_tecnicas/' + key).update({ fecha: fecha }).then(function() {
+                cargarEspecTecnicasN2();
+            });
         };
 
         window.cambiarAplicaEspecTecnicaN2 = function(key, valor) {
@@ -5082,6 +5118,10 @@
         function actualizarBannerCotizacionesN2() {
             var banner = document.getElementById('bannerCotizacionesN2');
             if (!banner) return;
+            /* Aviso "Aprobar e implementar elementos de seguridad" desactivado (dic 2026, a pedido de Carla).
+               Para volver a mostrarlo, borrar las dos líneas siguientes. */
+            banner.className = 'banner-cotiz';
+            return;
             database.ref('edificios/' + EDIFICIO_ID + '/cotizaciones/2026/completado').once('value').then(function(snapCompletado) {
                 var completado = snapCompletado.exists() && snapCompletado.val() === true;
                 if (completado) { banner.className = 'banner-cotiz'; return; }
