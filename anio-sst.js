@@ -67,6 +67,7 @@
     /* Año actual primero; el anterior queda abajo para registros atrasados */
     function llenarPeriodos(sel) {
         var tipos = sel.getAttribute('data-periodos') || 'meses';
+        if (tipos.indexOf('meses') === -1 && tipos.indexOf('trimestres') === -1) return; // tipo desconocido: no tocar
         var previo = sel.value;
         var html = '<option value="">Seleccionar...</option>';
         [anio, anio - 1].forEach(function (a) {
